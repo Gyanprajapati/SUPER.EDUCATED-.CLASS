@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SUPER EDUCATED CLASS - Exam Portal</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    *{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+    body{margin:0;background:#f5f5f5}
+    header{background:#10216a;color:#fff;padding:12px 18px;display:flex;align-items:center;gap:14px;border-bottom:6px solid #2337a6}
+    header img{width:72px;height:72px;border-radius:50%;background:#fff;padding:4px}
+    .head-text h1{margin:0;font-size:22px}
+    .head-text p{margin:3px 0 0;font-size:12px}
+    nav{background:#2337a6;padding:8px 12px;display:flex;gap:8px;overflow-x:auto}
+    nav button{border:0;padding:8px 14px;border-radius:6px;background:#c5cae9;font-size:13px;cursor:pointer;white-space:nowrap}
+    nav button.active{background:#ffd600;font-weight:700}
+    main{max-width:1100px;margin:18px auto;padding:0 12px}
+    .card{background:#fff;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.12);padding:16px;margin-bottom:18px}
+    .card h2{margin:0 0 12px;font-size:20px;border-bottom:1px solid #eee;padding-bottom:8px}
+    .subheading{font-size:13px;color:#555;margin-bottom:10px}
+    form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 16px}
+    label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+    input[type="text"],input[type="number"],input[type="password"],input[type="file"],select,input[type="datetime-local"]{width:100%;padding:8px;border:1px solid:#ccc;border-radius:6px;font-size:14px}
+    .full-row{grid-column:1/-1}
+    .btn-primary,.btn-secondary{border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:14px;margin-top:6px}
+    .btn-primary{background:#1e88e5;color:#fff}
+    .btn-secondary{background:#e0e0e0;color:#111}
+    .message{margin-top:8px;font-size:13px}
+    .message.success{color:green}
+    .message.error{color:red}
+    .hidden{display:none}
+    .display-box{border:1px solid:#dcdcdc;border-radius:6px;padding:12px;margin-top:12px;background:#fafafb}
+    .display-header{text-align:center;margin-bottom:8px}
+    table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+    th,td{border:1px solid #ccc;padding:8px;text-align:left}
+    th{background:#efefef}
+    .login-box{max-width:380px;border:1px solid:#ddd;background:#fbfbff;padding:12px;border-radius:6px;margin-bottom:10px}
+    .subnav{margin:12px 0}
+    .subnav button{border:none;padding:6px 10px;border-radius:6px;background:#e8eaf6;font-size:13px;cursor:pointer;margin-right:6px;white-space:nowrap}
+    .subnav button.active-sub{background:#1e88e5;color:#fff}
+    .small-note{font-size:12px;color:#555}
+
+    /* personal details blue look in RESULT */
+    .personal-table{width:100%;border-collapse:collapse}
+    .personal-table th{background:#dbe9ff;padding:8px 10px;text-align:left;width:18%}
+    .personal-table td{background:#f4f9ff;padding:8px 10px;text-align:left}
+
+    /* result rectangle + marks styling */
+    .result-rect{border:2px solid #d7d7d7;border-radius:8px;padding:10px;background:#fff;margin-top:10px;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+    .marks-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+    .marks-table col.col-subject{width:34%}
+    .marks-table col.col-obtained{width:18%}
+    .marks-table col.col-outof{width:18%}
+    .marks-table col.col-status{width:30%}
+    .marks-table thead th{background:#f0f0f0;padding:8px 10px;font-weight:700;text-align:left}
+    .marks-table tbody td{padding:6px 8px;vertical-align:middle;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:auto}
+    .marks-table td:not(:last-child), .marks-table th:not(:last-child){border-right:2px solid #dcdcdc}
+    .marks-table td:nth-child(2), .marks-table td:nth-child(3), .marks-table td:nth-child(4), .marks-table th:nth-child(2), .marks-table th:nth-child(3), .marks-table th:nth-child(4){text-align:center}
+    .marks-table tbody tr.total-row th, .marks-table tbody tr.total-row td{font-weight:700;background:#fafafa}
+    .muted{color:#666;font-size:12px}
+
+    /* popup */
+    .popup-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:2200;padding:12px}
+    .popup{background:#fff;padding:14px;border-radius:8px;max-width:920px;width:100%;max-height:92vh;overflow:auto}
+    .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 14px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .25s;z-index:2300}
+    .toast.show{opacity:1}
+
+    /* running notice bar */
+    #runningNoticeBar{background:#fffbe6;border-top:4px solid #ffd54f;padding:6px 12px;font-size:13px;color:#333;display:none}
+    #runningNoticeBar marquee{font-weight:600;color:#1e88e5}
+
+    @media (max-width:680px){
+      .personal-table th{display:block;width:100%}
+      .personal-table td{display:block;width:100%}
+      .marks-table col.col-subject{width:45%}
+      .marks-table col.col-obtained{width:18%}
+      .marks-table col.col-outof{width:16%}
+      .marks-table col.col-status{width:21%}
+      .marks-table thead th{font-size:13px}
+      .marks-table tbody td{font-size:13px}
+    }
+
+    /* popup tables balanced – na jyada mota, na patla */
+    .popup table{
+      font-size:13px;
+      border-collapse:collapse;
+    }
+    .popup table th,
+    .popup table td{
+      padding:6px 8px;
+      line-height:1.2;
+      height:auto;
+      vertical-align:middle;
+    }
+
+    /* Admit photo inside popup thoda bada, balanced */
+    .popup img{
+      max-width:110px;
+      height:auto;
+      display:block;
+    }
+
+    .display-box, .popup{
+      padding:10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img id="mainLogo" src="logo.png" alt="Logo">
+  <div class="head-text">
+    <h1>SUPER EDUCATED CLASS</h1>
+    <p>Shekhpur Daud, Azamgarh (U.P.)</p>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('teacherSection',this)">SUPER EDUCATED CLASS</button>
+  <button onclick="showSection('formSection',this)">EXAMINATION</button>
+  <button onclick="showSection('admitSection',this)">Admit Card</button>
+  <button onclick="showSection('resultSection',this)">Result</button>
+  <button onclick="showSection('aboutSection',this)">About / Links</button>
+  <button onclick="showNoticePopup()">Notice</button>
+</nav>
+
+<!-- Running notice bar -->
+<div id="runningNoticeBar">
+  <marquee id="runningNoticeText"></marquee>
+</div>
+
+<main>
+  <!-- TEACHER PANEL -->
+  <section id="teacherSection" class="card">
+    <h2>SUPER EDUCATED CLASS – Official Panel</h2>
+    <p class="subheading">
+
+    <div class="login-box">
+      <label>User ID *</label>
+      <input type="text" id="teacherUserId" placeholder="Enter Teacher User ID">
+      <label style="margin-top:6px">Password *</label>
+      <input type="password" id="teacherPassword" placeholder="Enter Password">
+      <button class="btn-primary" onclick="teacherLogin()">Login</button>
+      <div id="teacherLoginMsg" class="message"></div>
+    </div>
+
+    <div id="teacherTabs" class="hidden">
+      <div class="subnav">
+        <button class="active-sub" onclick="showTeacherTab('teacherAcademicTab',this)">Academic Panel</button>
+        <button onclick="showTeacherTab('teacherAdmitTab',this)">Admit (Edit + Publish)</button>
+        <button onclick="showTeacherTab('teacherResultTab',this)">Result Entry</button>
+        <button onclick="showTeacherTab('teacherNoticeTab',this)">Notification</button>
+      </div>
+
+      <!-- Academic -->
+      <div id="teacherAcademicTab">
+        <h3 style="margin-top:0">Academic Panel (Term Control)</h3>
+        <p class="subheading">यहाँ से हर Year के लिए Term के Exam Form / Correction को OPEN / CLOSE कर सकते हैं.</p>
+        <form id="academicForm" class="grid">
+          <div><label>Year *</label><input id="acadYear" type="number" placeholder="2025"></div>
+          <div class="full-row">
+            <table>
+              <tr><th>Term</th><th>Exam Form OPEN?</th><th>Correction OPEN?</th></tr>
+              <tr><td>First Term</td><td><input id="examFirst" type="checkbox"></td><td><input id="corrFirst" type="checkbox"></td></tr>
+              <tr><td>Second Term</td><td><input id="examSecond" type="checkbox"></td><td><input id="corrSecond" type="checkbox"></td></tr>
+              <tr><td>Third Term</td><td><input id="examThird" type="checkbox"></td><td><input id="corrThird" type="checkbox"></td></tr>
+              <tr><td>Fourth Term</td><td><input id="examFourth" type="checkbox"></td><td><input id="corrFourth" type="checkbox"></td></tr>
+              <tr><td>Fifth Term</td><td><input id="examFifth" type="checkbox"></td><td><input id="corrFifth" type="checkbox"></td></tr>
+              <tr><td>Sixth Term</td><td><input id="examSixth" type="checkbox"></td><td><input id="corrSixth" type="checkbox"></td></tr>
+            </table>
+          </div>
+          <div class="full-row"><button type="button" class="btn-primary" onclick="saveAcademic()">Save Academic Settings</button></div>
+        </form>
+        <div id="academicMsg" class="message"></div>
+      </div>
+
+      <!-- Admit Editor -->
+      <div id="teacherAdmitTab" class="hidden">
+        <h3 style="margin-top:0">Admit Card (Teacher – Edit + Publish)</h3>
+        <p class="subheading">Roll + Name + Class + Year + Term से student खोजें, paper की Date/Time भरें और publish करें.</p>
+        <form id="teacherAdmitSearchForm" class="grid">
+          <div><label>Roll Number *</label><input id="teacherAdmitRollSearch" type="number"></div>
+          <div><label>Student Name *</label><input id="teacherAdmitNameSearch" type="text"></div>
+          <div><label>Class *</label><select id="teacherAdmitClassSearch"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+          <div><label>Year *</label><input id="teacherAdmitYearSearch" type="number"></div>
+          <div><label>Term *</label><select id="teacherAdmitTermSearch"><option value="">Select</option><option value="First">First Term</option><option value="Second">Second Term</option><option value="Third">Third Term</option><option value="Fourth">Fourth Term</option><option value="Fifth">Fifth Term</option><option value="Sixth">Sixth Term</option></select></div>
+          <div class="full-row"><button class="btn-primary" type="submit">Search Student</button></div>
+        </form>
+        <div id="teacherAdmitMessage" class="message"></div>
+
+        <div id="teacherAdmitEditor" class="display-box hidden">
+          <h4 style="margin-top:0">Admit Card Editor</h4>
+          <p class="small-note">Date normal format (10-03-2025) में लिखें, Day अपने-आप निकलेगा.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <div style="flex:1;min-width:260px">
+              <div style="margin-bottom:8px"><label>Admit Card ID (खाली छोड़ें तो अपने-आप बनेगा)</label><input id="admitIdInput" type="text" placeholder="ADM2025-1001"></div>
+              <table>
+                <tr><th>#</th><th>Date</th><th>Subject</th><th>Code</th><th>Time</th></tr>
+                <tr><td>1</td><td><input id="admitDate1" type="text"></td><td><input id="admitSub1" type="text" value="Maths"></td><td><input id="admitCode1" type="text" value="(1001)"></td><td><input id="admitTime1" type="text"></td></tr>
+                <tr><td>2</td><td><input id="admitDate2" type="text"></td><td><input id="admitSub2" type="text" value="English"></td><td><input id="admitCode2" type="text" value="(1002)"></td><td><input id="admitTime2" type="text"></td></tr>
+                <tr><td>3</td><td><input id="admitDate3" type="text"></td><td><input id="admitSub3" type="text"></td><td><input id="admitCode3" type="text"></td><td><input id="admitTime3" type="text"></td></tr>
+                <tr><td>4</td><td><input id="admitDate4" type="text"></td><td><input id="admitSub4" type="text"></td><td><input id="admitCode4" type="text"></td><td><input id="admitTime4" type="text"></td></tr>
+              </table>
+
+              <div style="margin-top:8px">
+                <label style="font-size:13px">Replace Photo (optional)</label>
+                <input id="admitPhotoEdit" type="file" accept="image/*">
+              </div>
+              <div style="margin-top:6px">
+                <label style="font-size:13px">Replace Signature (optional)</label>
+                <input id="admitSignEdit" type="file" accept="image/*">
+              </div>
+              <div style="margin-top:6px">
+                <label style="font-size:13px"><input id="removePhotoChk" type="checkbox"> Remove Photo</label>
+              </div>
+              <div style="margin-top:4px">
+                <label style="font-size:13px"><input id="removeSignChk" type="checkbox"> Remove Signature</label>
+              </div>
+
+              <p style="margin-top:8px;font-size:13px">Status: <span id="admitStatusText">Draft</span> &nbsp; | &nbsp; Current Admit ID: <span id="admitIdText">—</span></p>
+              <button id="btnSaveAdmitDraft" class="btn-secondary" type="button">Save Draft</button>
+              <button id="btnPublishAdmit" class="btn-primary" type="button">Publish</button>
+            </div>
+
+            <div style="flex:1;min-width:260px">
+              <p class="small-note"><b>Preview (Student जैसा देखेगा)</b></p>
+              <div id="teacherAdmitPreview"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Entry -->
+      <div id="teacherResultTab" class="hidden">
+        <h3 style="margin-top:0">Result Entry</h3>
+        <p class="subheading">
+          4 subject (प्रत्येक 50 marks) – Total 200.  
+          Total ≥ 80 ⇒ PASS, वरना FAIL.
+        </p>
+        <form id="resultEntryForm" class="grid">
+          <div><label>Roll Number *</label><input id="entryRoll" type="number"></div>
+          <div><label>Admit Card ID *</label><input id="entryAdmitId" type="text"></div>
+          <div><label>Year *</label><input id="entryYear" type="number"></div>
+          <div><label>Term *</label><select id="entryTerm"><option value="">Select</option><option value="First">First</option><option value="Second">Second</option><option value="Third">Third</option><option value="Fourth">Fourth</option><option value="Fifth">Fifth</option><option value="Sixth">Sixth</option></select></div>
+          <div><label>Result Release Date & Time (optional)</label><input id="resultPublishAt" type="datetime-local"></div>
+          <div><label>Maths (0–50)</label><input id="marksMaths" type="number" min="0" max="50"></div>
+          <div><label>English (0–50)</label><input id="marksEnglish" type="number" min="0" max="50"></div>
+          <div><label>Hindi / Science (0–50)</label><input id="marksSub3" type="number" min="0" max="50"></div>
+          <div><label>Art / GK (0–50)</label><input id="marksSub4" type="number" min="0" max="50"></div>
+          <div class="full-row"><button class="btn-primary" type="submit">Save Draft Result</button></div>
+        </form>
+        <div id="resultEntryMessage" class="message"></div>
+        <div id="resultPreviewBox" class="display-box hidden"></div>
+      </div>
+
+      <!-- Notice -->
+      <div id="teacherNoticeTab" class="hidden">
+        <h3 style="margin-top:0">Notification / Notice</h3>
+        <p class="subheading">Notice (PDF या Image) upload करें, चाहें तो site open होते ही popup भी दिखा सकते हैं.</p>
+        <form id="noticeForm" class="grid">
+          <div class="full-row"><label>Notice Title</label><input id="noticeTitle" type="text"></div>
+          <div class="full-row"><label>Running Message (ऊपर marquee)</label><input id="noticeMessage" type="text"></div>
+          <div class="full-row"><label>Attach File (PDF या Image)</label><input id="noticePdf" type="file" accept=".pdf,image/*"></div>
+          <div class="full-row"><label><input id="noticeShowPopup" type="checkbox"> Website open करते समय popup में notice दिखाना है</label></div>
+          <div class="full-row"><button class="btn-primary" type="submit">Save / Update Notice</button> <button type="button" class="btn-secondary" onclick="deleteNotice()">Delete Notice</button></div>
+        </form>
+        <div id="noticeSaveMsg" class="message"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMINATION (Student) -->
+  <section id="formSection" class="card hidden">
+    <h2>EXAMINATION</h2>
+    <p class="subheading">Student यहाँ से नया exam form भर सकता है, re-print कर सकता है.</p>
+
+    <div class="display-box">
+      <h4 style="margin-top:0">Fill New Examination Form</h4>
+      <form id="examForm" class="grid">
+        <div class="full-row" style="font-weight:700;border-bottom:1px solid #ddd;padding-bottom:6px">Student Details</div>
+        <div><label>Student Name *</label><input id="studentName" type="text" required></div>
+        <div><label>Father's Name *</label><input id="fatherName" type="text" required></div>
+        <div><label>Mother's Name *</label><input id="motherName" type="text" required></div>
+        <div><label>Gender *</label><select id="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div><label>Class *</label><select id="className" required><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+        <div><label>Roll Number *</label><input id="rollNo" type="number" required></div>
+
+        <div class="full-row" style="font-weight:700;border-bottom:1px solid #ddd;padding-bottom:6px;margin-top:6px">Subjects</div>
+        <div><label>Compulsory Subject 1</label><input type="text" value="Maths" disabled></div>
+        <div><label>Compulsory Subject 2</label><input type="text" value="English" disabled></div>
+        <div><label>Hindi / Science *</label><select id="subj3" required><option value="">Select</option><option value="Hindi">Hindi</option><option value="Science">Science</option></select></div>
+        <div><label>Art / GK *</label><select id="subj4" required><option value="">Select</option><option value="Art">Art</option><option value="GK">GK</option></select></div>
+
+        <div><label>Year *</label><input id="year" type="number" placeholder="2025" required></div>
+        <div><label>Term *</label><select id="term" required><option value="">Select</option><option value="First">First Term</option><option value="Second">Second Term</option><option value="Third">Third Term</option><option value="Fourth">Fourth Term</option><option value="Fifth">Fifth Term</option><option value="Sixth">Sixth Term</option></select></div>
+
+        <div class="full-row" style="font-weight:700;border-bottom:1px solid #ddd;padding-bottom:6px;margin-top:6px">Upload (optional)</div>
+        <div><label>Photo</label><input id="photo" type="file" accept="image/*"></div>
+        <div><label>Signature</label><input id="signature" type="file" accept="image/*"></div>
+
+        <div class="full-row"><button class="btn-primary" type="submit">Submit & Print Form</button></div>
+        <div id="formMessage" class="message full-row"></div>
+      </form>
+      <p class="small-note">जिस Year / Term के लिए Academic Panel से Exam Form बंद किया होगा, उस term के लिए submit करते समय message आएगा.</p>
+    </div>
+
+    <!-- Reprint -->
+    <div class="display-box" style="margin-top:12px">
+      <h4 style="margin-top:0">Exam Form Re-Print</h4>
+      <form id="reprintForm" class="grid">
+        <div><label>Registration No. (यदि पता हो)</label><input id="reprintReg" type="text"></div>
+        <div><label>Roll Number *</label><input id="reprintRoll" type="number" required></div>
+        <div><label>Student Name *</label><input id="reprintName" type="text" required></div>
+        <div><label>Year *</label><input id="reprintYear" type="number" required></div>
+        <div><label>Term *</label><select id="reprintTerm" required><option value="">Select</option><option value="First">First Term</option><option value="Second">Second Term</option><option value="Third">Third Term</option><option value="Fourth">Fourth Term</option><option value="Fifth">Fifth Term</option><option value="Sixth">Sixth Term</option></select></div>
+        <div class="full-row"><button class="btn-secondary" type="submit">Re-Print Exam Form</button></div>
+      </form>
+      <div id="reprintMsg" class="message"></div>
+    </div>
+  </section>
+
+  <!-- ADMIT CARD (Student) -->
+  <section id="admitSection" class="card hidden">
+    <h2>Student Admit Card</h2>
+    <p class="subheading">Roll + Name + Class + Year + Term भरकर Admit देखें (सिर्फ published admit दिखेंगे).</p>
+    <form id="admitSearchForm" class="grid">
+      <div><label>Roll Number *</label><input id="admitRoll" type="number" required></div>
+      <div><label>Name *</label><input id="admitName" type="text" required></div>
+      <div><label>Class *</label><select id="admitClass" required><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+      <div><label>Year *</label><input id="admitYear" type="number" required></div>
+      <div><label>Term *</label><select id="admitTerm" required><option value="">Select</option><option value="First">First Term</option><option value="Second">Second Term</option><option value="Third">Third Term</option><option value="Fourth">Fourth Term</option><option value="Fifth">Fifth Term</option><option value="Sixth">Sixth Term</option></select></div>
+      <div class="full-row"><button class="btn-primary" type="submit">Show Admit</button></div>
+    </form>
+    <div id="admitSearchMessage" class="message"></div>
+    <div id="admitDisplay" class="display-box hidden"></div>
+  </section>
+
+  <!-- RESULT (Student) -->
+  <section id="resultSection" class="card hidden">
+    <h2>Student Result</h2>
+    <p class="subheading">Result देखने के लिए Admit Card ID + Roll Number + Year + Term भरना जरूरी है.</p>
+    <form id="resultSearchForm" class="grid">
+      <div><label>Admit Card ID *</label><input id="resultAdmitId" type="text" required></div>
+      <div><label>Roll Number *</label><input id="resultRoll" type="number" required></div>
+      <div><label>Year *</label><input id="resultYear" type="number" required></div>
+      <div><label>Term *</label><select id="resultTerm" required><option value="">Select</option><option value="First">First Term</option><option value="Second">Second Term</option><option value="Third">Third Term</option><option value="Fourth">Fourth Term</option><option value="Fifth">Fifth Term</option><option value="Sixth">Sixth Term</option></select></div>
+      <div class="full-row"><button class="btn-primary" type="submit">Show Result</button></div>
+    </form>
+    <div id="resultSearchMessage" class="message"></div>
+    <div id="resultDisplay" class="display-box hidden"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="aboutSection" class="card hidden">
+    <h2>About / Important Links</h2>
+    <p class="subheading">Super Educated Class, Shekhpur Daud, Azamgarh (U.P.)</p>
+    <div id="aboutLinksBox" class="display-box">
+      <p id="aboutResultLink" class="muted"></p>
+      <p id="aboutAdmitLink" class="muted"></p>
+    </div>
+  </section>
+</main>
+
+<!-- Result / Admit popup -->
+<div id="resultOverlay" class="popup-overlay">
+  <div class="popup">
+    <div style="text-align:right"><button class="btn-secondary" type="button" onclick="closeResultPopup()">Close</button></div>
+    <div id="resultPopupContainer"></div>
+  </div>
+</div>
+
+<!-- Notice popup -->
+<div id="noticeOverlay" class="popup-overlay" style="display:none">
+  <div class="popup">
+    <h3 id="noticeTitleText">Notice</h3>
+    <div id="noticePdfContainer"></div>
+    <p id="noticeMessageText" class="small-note"></p>
+    <div style="text-align:right"><button class="btn-secondary" type="button" onclick="closeNoticePopup()">Close</button></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  const logoSrc = document.getElementById('mainLogo').src;
+
+  function showToast(msg){
+    const t=document.getElementById('toast');
+    t.textContent=msg;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2200);
+  }
+
+  function showSection(id,btn){
+    document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+  }
+
+  function showTeacherTab(id,btn){
+    document.querySelectorAll('#teacherTabs > div[id$="Tab"]').forEach(d=>d.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    document.querySelectorAll('#teacherSection .subnav button').forEach(b=>b.classList.remove('active-sub'));
+    btn.classList.add('active-sub');
+  }
+
+  /* storage helpers */
+  function loadStudents(){ return JSON.parse(localStorage.getItem('sec_students')||'[]'); }
+  function saveStudents(v){ localStorage.setItem('sec_students',JSON.stringify(v)); }
+  function loadAdmits(){ return JSON.parse(localStorage.getItem('sec_admits')||'[]'); }
+  function saveAdmits(v){ localStorage.setItem('sec_admits',JSON.stringify(v)); }
+  function loadResults(){ return JSON.parse(localStorage.getItem('sec_results')||'[]'); }
+  function saveResults(v){ localStorage.setItem('sec_results',JSON.stringify(v)); }
+  function loadNotice(){ try{return JSON.parse(localStorage.getItem('sec_notice')||'null');}catch(e){return null;} }
+  function saveNotice(o){ localStorage.setItem('sec_notice',JSON.stringify(o)); refreshRunningNotice(); }
+  function loadAcademic(){ return JSON.parse(localStorage.getItem('sec_academic')||'{}'); }
+  function saveAcademicStore(o){ localStorage.setItem('sec_academic',JSON.stringify(o)); }
+
+  function generateRegistrationNumber(year){ let last=parseInt(localStorage.getItem('sec_last_reg')||'1000',10); last++; localStorage.setItem('sec_last_reg',String(last)); return 'SEC'+year+''+last; }
+  function generateAdmitId(year){ let last=parseInt(localStorage.getItem('sec_last_admit_id')||'1000',10); last++; localStorage.setItem('sec_last_admit_id',String(last)); return 'ADM'+year+''+last; }
+
+  function readFileAsDataURL(file){
+    return new Promise((resolve,reject)=>{
+      const r=new FileReader();
+      r.onload=()=>resolve(r.result);
+      r.onerror=reject;
+      r.readAsDataURL(file);
+    });
+  }
+
+  function subjectStatus(m){ return m>=20?'PASS':'FAIL'; }
+
+  function getPaperCode(subject){
+    switch(subject){
+      case 'Maths': return '(1001)';
+      case 'English': return '(1002)';
+      case 'Hindi': return '(1003)';
+      case 'Science': return '(1004)';
+      case 'Art': return '(1005)';
+      case 'GK': return '(1006)';
+      default: return '';
+    }
+  }
+
+  function getDayName(raw){
+    if(!raw) return '';
+    const parts = raw.split(/[-/]/);
+    if(parts.length<3) return '';
+    let d,m,y;
+    if(parts[0].length===4){ y=+parts[0]; m=+parts[1]; d=+parts[2]; }
+    else{ d=+parts[0]; m=+parts[1]; y=+parts[2]; }
+    const dt = new Date(y,m-1,d);
+    if(isNaN(dt)) return '';
+    const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    return days[dt.getDay()];
+  }
+
+  /* notice / running bar */
+  function refreshRunningNotice(){
+    const bar=document.getElementById('runningNoticeBar');
+    const txt=document.getElementById('runningNoticeText');
+    const notice=loadNotice();
+    if(notice && (notice.title || notice.message)){
+      bar.style.display='block';
+      txt.textContent=(notice.title?notice.title+' — ':'')+(notice.message||'');
+    }else{
+      bar.style.display='none';
+      txt.textContent='';
+    }
+  }
+  function showNoticePopup(){
+    const notice=loadNotice();
+    if(!notice){ alert('कोई notice नहीं डाला गया है.'); return; }
+    document.getElementById('noticeTitleText').textContent=notice.title||'NOTICE';
+    document.getElementById('noticeMessageText').textContent=notice.message||'';
+    const cont=document.getElementById('noticePdfContainer');
+    if(notice.fileType==='image' && notice.fileData){
+      cont.innerHTML='<img src="'+notice.fileData+'" style="width:100%;height:auto">';
+    }else if(notice.fileType==='pdf' && notice.fileData){
+      cont.innerHTML='<iframe src="'+notice.fileData+'" style="width:100%;height:70vh;border:none;"></iframe>';
+    }else{
+      cont.innerHTML='<p style="padding:8px">No file attached.</p>';
+    }
+    document.getElementById('noticeOverlay').style.display='flex';
+  }
+  function closeNoticePopup(){ document.getElementById('noticeOverlay').style.display='none'; }
+  function deleteNotice(){
+    localStorage.removeItem('sec_notice');
+    document.getElementById('noticeSaveMsg').textContent='Notice deleted.';
+    document.getElementById('noticeSaveMsg').className='message success';
+    refreshRunningNotice();
+  }
+
+  /* academic panel */
+  function saveAcademic(){
+    const year=(document.getElementById('acadYear').value||'').trim();
+    if(!year){
+      document.getElementById('academicMsg').textContent='Year जरूरी है.';
+      document.getElementById('academicMsg').className='message error';
+      return;
+    }
+    const store=loadAcademic();
+    if(!store[year]) store[year]={examOpen:{},corrOpen:{}};
+    const exam=store[year].examOpen, corr=store[year].corrOpen;
+    exam['First']=document.getElementById('examFirst').checked;
+    exam['Second']=document.getElementById('examSecond').checked;
+    exam['Third']=document.getElementById('examThird').checked;
+    exam['Fourth']=document.getElementById('examFourth').checked;
+    exam['Fifth']=document.getElementById('examFifth').checked;
+    exam['Sixth']=document.getElementById('examSixth').checked;
+    corr['First']=document.getElementById('corrFirst').checked;
+    corr['Second']=document.getElementById('corrSecond').checked;
+    corr['Third']=document.getElementById('corrThird').checked;
+    corr['Fourth']=document.getElementById('corrFourth').checked;
+    corr['Fifth']=document.getElementById('corrFifth').checked;
+    corr['Sixth']=document.getElementById('corrSixth').checked;
+    saveAcademicStore(store);
+    document.getElementById('academicMsg').textContent='Academic settings saved.';
+    document.getElementById('academicMsg').className='message success';
+  }
+  function isExamFormOpen(year,term){
+    const store=loadAcademic();
+    const obj=store[year];
+    if(!obj) return false;
+    return !!obj.examOpen[term];
+  }
+
+  /* login */
+  let teacherLoggedIn=false;
+  function teacherLogin(){
+    const uid=(document.getElementById('teacherUserId').value||'').trim().toUpperCase();
+    const pwd=(document.getElementById('teacherPassword').value||'').trim();
+    const msg=document.getElementById('teacherLoginMsg');
+    if(uid==='11687PRA' && pwd.toUpperCase()==='GYANVCU0@'){
+      teacherLoggedIn=true;
+      msg.textContent='Login successful.';
+      msg.className='message success';
+      document.getElementById('teacherTabs').classList.remove('hidden');
+    }else{
+      teacherLoggedIn=false;
+      msg.textContent='गलत User ID या Password.';
+      msg.className='message error';
+      document.getElementById('teacherTabs').classList.add('hidden');
+    }
+  }
+
+  /* exam form submit */
+  document.getElementById('examForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const name=(document.getElementById('studentName').value||'').trim();
+    const father=(document.getElementById('fatherName').value||'').trim();
+    const mother=(document.getElementById('motherName').value||'').trim();
+    const gender=document.getElementById('gender').value;
+    const className=document.getElementById('className').value;
+    const rollNo=String(document.getElementById('rollNo').value||'').trim();
+    const subj3=document.getElementById('subj3').value;
+    const subj4=document.getElementById('subj4').value;
+    const year=String(document.getElementById('year').value||'').trim();
+    const term=document.getElementById('term').value;
+    const formMessage=document.getElementById('formMessage');
+
+    if(!name||!father||!mother||!gender||!className||!rollNo||!subj3||!subj4||!year||!term){
+      formMessage.textContent='सब जरूरी field भरें.';
+      formMessage.className='message error';
+      return;
+    }
+
+    if(!isExamFormOpen(year,term)){
+      formMessage.textContent=`${term} Term ${year} के लिए Exam Form बंद है. कृपया teacher से संपर्क करें.`;
+      formMessage.className='message error';
+      return;
+    }
+
+    let students=loadStudents();
+    const exists=students.some(s=>
+      (s.name||'').trim().toLowerCase()===name.toLowerCase() &&
+      String(s.className)===String(className) &&
+      String(s.year)===String(year) &&
+      s.term===term
+    );
+    if(exists){
+      formMessage.textContent='इस नाम और class के लिए इस term में exam form पहले से भरा जा चुका है.';
+      formMessage.className='message error';
+      return;
+    }
+
+    let photoData=null, signData=null;
+    try{
+      const photoFile=document.getElementById('photo').files[0];
+      const signFile=document.getElementById('signature').files[0];
+      if(photoFile) photoData=await readFileAsDataURL(photoFile);
+      if(signFile) signData=await readFileAsDataURL(signFile);
+    }catch(err){console.error(err);}
+
+    const regNo=generateRegistrationNumber(year);
+    const stu={regNo,name,father,mother,gender,className,rollNo,year,term,subj3,subj4,photoData,signData};
+    students.push(stu); saveStudents(students);
+
+    formMessage.textContent='Form submit हो गया. आपका Registration No.: '+regNo;
+    formMessage.className='message success';
+
+    const inner=buildExamFormHtml(stu);
+    const w=window.open('','_blank');
+    w.document.write(`<html><head><title>Exam Form ${stu.regNo}</title><style>body{font-family:Arial,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #000;padding:6px;font-size:13px}</style></head><body onload="window.print()">${inner}</body></html>`);
+    w.document.close();
+    e.target.reset();
+  });
+
+  function buildExamFormHtml(stu){
+    return `
+      <div style="border:2px solid #000;border-radius:8px;padding:14px;max-width:780px;margin:0 auto;">
+        <div style="text-align:center;margin-bottom:10px;">
+          <img src="${logoSrc}" style="width:75px;height:75px;border-radius:50%;background:#fff;padding:3px;border:1px solid #000;"><br>
+          <h2 style="margin:6px 0 2px;font-size:22px;">SUPER EDUCATED CLASS</h2>
+          <h3 style="margin:2px 0;font-size:14px;font-weight:500;">Shekhpur Daud, Azamgarh (U.P.)</h3>
+          <p style="margin:5px 0 0;font-size:12px;font-weight:bold;">Exam Form – ${stu.term} Term, ${stu.year}</p>
+        </div>
+        <table style="width:100%;border-collapse:collapse;">
+          <tr><th style="background:#eee;padding:6px;text-align:left;width:160px">Reg. No.</th><td style="padding:6px">${stu.regNo}</td></tr>
+          <tr><th style="background:#eee;padding:6px">Student Name</th><td style="padding:6px">${stu.name}</td></tr>
+          <tr><th style="background:#eee;padding:6px">Father Name</th><td style="padding:6px">${stu.father}</td></tr>
+          <tr><th style="background:#eee;padding:6px">Class</th><td style="padding:6px">${stu.className}</td></tr>
+          <tr><th style="background:#eee;padding:6px">Roll No.</th><td style="padding:6px">${stu.rollNo}</td></tr>
+          <tr><th style="background:#eee;padding:6px">Year</th><td style="padding:6px">${stu.year}</td></tr>
+          <tr><th style="background:#eee;padding:6px">Term</th><td style="padding:6px">${stu.term} Term</td></tr>
+        </table>
+      </div>
+    `;
+  }
+
+  /* reprint */
+  document.getElementById('reprintForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    const reg=(document.getElementById('reprintReg').value||'').trim().toUpperCase();
+    const roll=String(document.getElementById('reprintRoll').value||'').trim();
+    const name=(document.getElementById('reprintName').value||'').trim().toLowerCase();
+    const year=String(document.getElementById('reprintYear').value||'').trim();
+    const term=document.getElementById('reprintTerm').value;
+
+    let students=loadStudents(); let stu=null;
+    if(reg) stu=students.find(s=>(s.regNo||'').toUpperCase()===reg);
+    if(!stu) stu=students.find(s=>String(s.rollNo)===roll && s.year===year && s.term===term && (s.name||'').trim().toLowerCase()===name);
+    if(!stu){
+      document.getElementById('reprintMsg').textContent='Exam form नहीं मिला.';
+      document.getElementById('reprintMsg').className='message error';
+      return;
+    }
+    document.getElementById('reprintMsg').textContent='Form मिला: '+stu.name+' (Reg: '+stu.regNo+'). Print हो रहा है...';
+    document.getElementById('reprintMsg').className='message success';
+    const inner=buildExamFormHtml(stu);
+    const w=window.open('','_blank');
+    w.document.write(`<html><head><title>Exam Form ${stu.regNo}</title><style>body{font-family:Arial,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #000;padding:6px;font-size:13px}</style></head><body onload="window.print()">${inner}</body></html>`);
+    w.document.close();
+  });
+
+  /* admit helpers */
+  function defaultPapersForStudent(stu){
+    return [
+      {date:'',subject:'Maths',code:getPaperCode('Maths'),time:''},
+      {date:'',subject:'English',code:getPaperCode('English'),time:''},
+      {date:'',subject:stu.subj3||'Hindi / Science',code:getPaperCode(stu.subj3||''),time:''},
+      {date:'',subject:stu.subj4||'Art / GK',code:getPaperCode(stu.subj4||''),time:''}
+    ];
+  }
+
+  function buildAdmitHtml(stu,admit){
+    const papers=(admit.papers&&admit.papers.length)?admit.papers:defaultPapersForStudent(stu);
+    const rows=papers.map(p=>`
+      <tr>
+        <td style="text-align:left;padding:6px">${(p.subject||'')+' '+(p.code||'')}</td>
+        <td style="text-align:center">${p.date||''}</td>
+        <td style="text-align:center">${getDayName(p.date||'')}</td>
+        <td style="text-align:center">${p.time||''}</td>
+      </tr>
+    `).join('');
+    const photoSource=admit.photoData||stu.photoData||'';
+    const photoHtml=photoSource?`<img src="${photoSource}" style="width:90px;height:auto;object-fit:cover;border:1px solid #000">`:'';
+    const signSource=admit.signData||stu.signData||'';
+    const signHtml=signSource?`<img src="${signSource}" style="width:110px;height:35px;object-fit:contain;border:1px solid #000;vertical-align:middle">`:'______________';
+
+    return `
+      <div class="display-header">
+        <img src="${logoSrc}" style="width:60px;height:60px;border-radius:50%"><br>
+        <h3>SUPER EDUCATED CLASS</h3>
+        <p>Shekhpur Daud, Azamgarh</p>
+        <p><b>Admit Card - ${admit.term} Term, ${admit.year}</b></p>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px;">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+          <tr><th style="border:1px solid #000;padding:6px;width:150px">Name</th><td style="border:1px solid #000;padding:6px" colspan="3">${stu.name}</td></tr>
+          <tr><th style="border:1px solid #000;padding:6px">Father's Name</th><td style="border:1px solid #000;padding:6px" colspan="3">${stu.father}</td></tr>
+          <tr><th style="border:1px solid #000;padding:6px">Class</th><td style="border:1px solid #000;padding:6px">${stu.className}</td><th style="border:1px solid #000;padding:6px">Gender</th><td style="border:1px solid #000;padding:6px">${stu.gender||''}</td></tr>
+          <tr><th style="border:1px solid #000;padding:6px">Roll No.</th><td style="border:1px solid #000;padding:6px">${stu.rollNo}</td><th style="border:1px solid #000;padding:6px">Year</th><td style="border:1px solid #000;padding:6px">${admit.year}</td></tr>
+          <tr><th style="border:1px solid #000;padding:6px">Term</th><td style="border:1px solid #000;padding:6px">${admit.term}</td><th style="border:1px solid #000;padding:6px">Admit Card ID</th><td style="border:1px solid #000;padding:6px">${admit.admitId||'—'}</td></tr>
+        </table>
+        <div style="margin-left:10px">${photoHtml}</div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <tr><th style="padding:6px">Subject (Paper Code)</th><th style="padding:6px">Date</th><th style="padding:6px">Day</th><th style="padding:6px">Time</th></tr>
+        ${rows}
+      </table>
+      <p style="margin-top:10px;font-size:13px;">Student Signature: ${signHtml} &nbsp; | &nbsp; Teacher Signature: _____________</p>
+    `;
+  }
+
+  /* teacher admit editor */
+  const teacherAdmitSearchForm=document.getElementById('teacherAdmitSearchForm');
+  let currentAdmitRegNo=null;
+
+  teacherAdmitSearchForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!teacherLoggedIn){
+      document.getElementById('teacherAdmitMessage').textContent='पहले login करें.';
+      document.getElementById('teacherAdmitMessage').className='message error';
+      document.getElementById('teacherAdmitEditor').classList.add('hidden');
+      return;
+    }
+    const roll=String(document.getElementById('teacherAdmitRollSearch').value||'').trim();
+    const name=(document.getElementById('teacherAdmitNameSearch').value||'').trim().toLowerCase();
+    const cls=document.getElementById('teacherAdmitClassSearch').value;
+    const year=String(document.getElementById('teacherAdmitYearSearch').value||'').trim();
+    const term=document.getElementById('teacherAdmitTermSearch').value;
+
+    const students=loadStudents();
+    const stu=students.find(s=>
+      String(s.rollNo)===roll &&
+      String(s.className)===String(cls) &&
+      String(s.year)===year &&
+      s.term===term &&
+      (s.name||'').trim().toLowerCase()===name
+    );
+    if(!stu){
+      document.getElementById('teacherAdmitMessage').textContent='Student नहीं मिला.';
+      document.getElementById('teacherAdmitMessage').className='message error';
+      document.getElementById('teacherAdmitEditor').classList.add('hidden');
+      return;
+    }
+
+    let admits=loadAdmits();
+    let admit=admits.find(a=>a.regNo===stu.regNo && String(a.year)===year && a.term===term);
+    if(!admit){
+      admit={regNo:stu.regNo,year:year,term:term,admitId:'',status:'draft',papers:defaultPapersForStudent(stu),photoData:null,signData:null};
+      admits.push(admit); saveAdmits(admits);
+    }
+    currentAdmitRegNo=stu.regNo;
+
+    document.getElementById('teacherAdmitMessage').textContent='Student मिला: '+stu.name+' (Reg: '+stu.regNo+')';
+    document.getElementById('teacherAdmitMessage').className='message success';
+    document.getElementById('teacherAdmitEditor').classList.remove('hidden');
+
+    document.getElementById('admitIdInput').value=admit.admitId||'';
+    document.getElementById('admitStatusText').textContent=admit.status||'draft';
+    document.getElementById('admitIdText').textContent=admit.admitId||'—';
+
+    const p=admit.papers||defaultPapersForStudent(stu);
+    document.getElementById('admitDate1').value=p[0]?.date||'';
+    document.getElementById('admitSub1').value=p[0]?.subject||'Maths';
+    document.getElementById('admitCode1').value=p[0]?.code||getPaperCode('Maths');
+    document.getElementById('admitTime1').value=p[0]?.time||'';
+
+    document.getElementById('admitDate2').value=p[1]?.date||'';
+    document.getElementById('admitSub2').value=p[1]?.subject||'English';
+    document.getElementById('admitCode2').value=p[1]?.code||getPaperCode('English');
+    document.getElementById('admitTime2').value=p[1]?.time||'';
+
+    document.getElementById('admitDate3').value=p[2]?.date||'';
+    document.getElementById('admitSub3').value=p[2]?.subject||stu.subj3||'Hindi / Science';
+    document.getElementById('admitCode3').value=p[2]?.code||getPaperCode(stu.subj3||'');
+    document.getElementById('admitTime3').value=p[2]?.time||'';
+
+    document.getElementById('admitDate4').value=p[3]?.date||'';
+    document.getElementById('admitSub4').value=p[3]?.subject||stu.subj4||'Art / GK';
+    document.getElementById('admitCode4').value=p[3]?.code||getPaperCode(stu.subj4||'');
+    document.getElementById('admitTime4').value=p[3]?.time||'';
+
+    document.getElementById('removePhotoChk').checked=false;
+    document.getElementById('removeSignChk').checked=false;
+    document.getElementById('admitPhotoEdit').value='';
+    document.getElementById('admitSignEdit').value='';
+
+    document.getElementById('teacherAdmitPreview').innerHTML=buildAdmitHtml(stu,admit);
+  });
+
+  async function updateAdmitFromEditor(forcePublish){
+    if(!teacherLoggedIn || !currentAdmitRegNo) return;
+    const students=loadStudents();
+    const stu=students.find(s=>s.regNo===currentAdmitRegNo);
+    if(!stu) return;
+    const admits=loadAdmits();
+    const idx=admits.findIndex(a=>a.regNo===currentAdmitRegNo && String(a.year)===String(stu.year) && a.term===stu.term);
+    if(idx<0) return;
+    const admit=admits[idx];
+
+    admit.papers=[
+      {date:(document.getElementById('admitDate1').value||'').trim(),subject:(document.getElementById('admitSub1').value||'').trim()||'Maths',code:(document.getElementById('admitCode1').value||'').trim()||getPaperCode('Maths'),time:(document.getElementById('admitTime1').value||'').trim()},
+      {date:(document.getElementById('admitDate2').value||'').trim(),subject:(document.getElementById('admitSub2').value||'').trim()||'English',code:(document.getElementById('admitCode2').value||'').trim()||getPaperCode('English'),time:(document.getElementById('admitTime2').value||'').trim()},
+      {date:(document.getElementById('admitDate3').value||'').trim(),subject:(document.getElementById('admitSub3').value||'').trim()||stu.subj3||'Hindi / Science',code:(document.getElementById('admitCode3').value||'').trim()||getPaperCode(stu.subj3||''),time:(document.getElementById('admitTime3').value||'').trim()},
+      {date:(document.getElementById('admitDate4').value||'').trim(),subject:(document.getElementById('admitSub4').value||'').trim()||stu.subj4||'Art / GK',code:(document.getElementById('admitCode4').value||'').trim()||getPaperCode(stu.subj4||''),time:(document.getElementById('admitTime4').value||'').trim()}
+    ];
+
+    let aid=(document.getElementById('admitIdInput').value||'').trim();
+    if(!aid) aid=generateAdmitId(stu.year);
+    admit.admitId=aid;
+    admit.year=stu.year;
+    admit.term=stu.term;
+
+    const removePhoto=document.getElementById('removePhotoChk').checked;
+    const removeSign=document.getElementById('removeSignChk').checked;
+    const photoFile=document.getElementById('admitPhotoEdit').files[0];
+    const signFile=document.getElementById('admitSignEdit').files[0];
+
+    if(removePhoto) admit.photoData=null;
+    else if(photoFile) admit.photoData=await readFileAsDataURL(photoFile);
+
+    if(removeSign) admit.signData=null;
+    else if(signFile) admit.signData=await readFileAsDataURL(signFile);
+
+    admit.status=forcePublish?'published':'draft';
+    admits[idx]=admit; saveAdmits(admits);
+
+    document.getElementById('admitStatusText').textContent=admit.status;
+    document.getElementById('admitIdText').textContent=admit.admitId;
+    document.getElementById('teacherAdmitPreview').innerHTML=buildAdmitHtml(stu,admit);
+    document.getElementById('teacherAdmitMessage').textContent=forcePublish?'Admit publish हो गया.':'Admit draft save हो गया.';
+    document.getElementById('teacherAdmitMessage').className='message success';
+  }
+  document.getElementById('btnSaveAdmitDraft').addEventListener('click',()=>updateAdmitFromEditor(false));
+  document.getElementById('btnPublishAdmit').addEventListener('click',()=>updateAdmitFromEditor(true));
+
+  /* student admit search + popup */
+  const admitSearchForm=document.getElementById('admitSearchForm');
+  const admitSearchMessage=document.getElementById('admitSearchMessage');
+  const admitDisplay=document.getElementById('admitDisplay');
+
+  function openResultPopup(html){
+    const cont=document.getElementById('resultPopupContainer');
+    cont.innerHTML=html;
+    document.getElementById('resultOverlay').style.display='flex';
+  }
+  function closeResultPopup(){
+    document.getElementById('resultPopupContainer').innerHTML='';
+    document.getElementById('resultOverlay').style.display='none';
+  }
+
+  admitSearchForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    const roll=String(document.getElementById('admitRoll').value||'').trim();
+    const name=(document.getElementById('admitName').value||'').trim().toLowerCase();
+    const cls=document.getElementById('admitClass').value;
+    const year=String(document.getElementById('admitYear').value||'').trim();
+    const term=document.getElementById('admitTerm').value;
+
+    const students=loadStudents();
+    const stu=students.find(s=>
+      String(s.rollNo)===roll &&
+      String(s.className)===String(cls) &&
+      String(s.year)===year &&
+      s.term===term &&
+      (s.name||'').trim().toLowerCase()===name
+    );
+    if(!stu){
+      admitSearchMessage.textContent='Student नहीं मिला.';
+      admitSearchMessage.className='message error';
+      admitDisplay.classList.add('hidden');
+      return;
+    }
+
+    const admits=loadAdmits();
+    const admit=admits.find(a=>a.regNo===stu.regNo && String(a.year)===year && a.term===term && a.status==='published');
+    if(!admit){
+      admitSearchMessage.textContent='इस student के लिए published admit card नहीं मिला.';
+      admitSearchMessage.className='message error';
+      admitDisplay.classList.add('hidden');
+      return;
+    }
+
+    admitSearchMessage.textContent='आपका Admit Card तैयार है.';
+    admitSearchMessage.className='message success';
+    const html=buildAdmitHtml(stu,admit);
+    admitDisplay.innerHTML=html;
+    admitDisplay.classList.remove('hidden');
+    openResultPopup(html);
+    showToast('Admit Card popup में खुल गया है.');
+  });
+
+  /* result entry (teacher) */
+  const resultEntryForm=document.getElementById('resultEntryForm');
+  const resultEntryMessage=document.getElementById('resultEntryMessage');
+  const resultPreviewBox=document.getElementById('resultPreviewBox');
+
+  resultEntryForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!teacherLoggedIn){
+      resultEntryMessage.textContent='पहले login करें.';
+      resultEntryMessage.className='message error';
+      resultPreviewBox.classList.add('hidden');
+      return;
+    }
+    const roll=String(document.getElementById('entryRoll').value||'').trim();
+    const admitId=(document.getElementById('entryAdmitId').value||'').trim();
+    const year=String(document.getElementById('entryYear').value||'').trim();
+    const term=document.getElementById('entryTerm').value;
+    const publishAt=document.getElementById('resultPublishAt').value;
+
+    const m1=+document.getElementById('marksMaths').value||0;
+    const m2=+document.getElementById('marksEnglish').value||0;
+    const m3=+document.getElementById('marksSub3').value||0;
+    const m4=+document.getElementById('marksSub4').value||0;
+
+    const students=loadStudents();
+    const stu=students.find(s=>String(s.rollNo)===roll && String(s.year)===year && s.term===term);
+
+    const total=m1+m2+m3+m4;
+    const percentage=total>0?(total/200)*100:0;
+    const s1=subjectStatus(m1), s2=subjectStatus(m2), s3=subjectStatus(m3), s4=subjectStatus(m4);
+    const overall=total>=80?'PASS':'FAIL';
+
+    const res={
+      roll,admitId,year,term,
+      maths:m1,english:m2,sub3:m3,sub4:m4,
+      s1,s2,s3,s4,
+      total,percentage,overall,
+      publishAt:publishAt||null,
+      name:stu?stu.name:'',className:stu?stu.className:'',father:stu?stu.father:'',gender:stu?(stu.gender||''):''
+    };
+
+    let results=loadResults();
+    const idx=results.findIndex(r=>String(r.roll)===roll && (r.admitId||'').toLowerCase()===admitId.toLowerCase() && String(r.year)===year && r.term===term);
+    if(idx>=0) results[idx]=res; else results.push(res);
+    saveResults(results);
+
+    resultEntryMessage.textContent='Result draft save हो गया.';
+    resultEntryMessage.className='message success';
+
+    const subjLabel3=stu && stu.subj3 ? stu.subj3 : 'Hindi / Science';
+    const subjLabel4=stu && stu.subj4 ? stu.subj4 : 'Art / GK';
+
+    const preview=`
+      ${stu?`<table class="personal-table">
+        <tr><th>Name</th><td>${stu.name}</td><th>Father's Name</th><td>${stu.father}</td></tr>
+        <tr><th>Class</th><td>${stu.className}</td><th>Roll No.</th><td>${stu.rollNo}</td></tr>
+        <tr><th>Year</th><td>${year}</td><th>Term</th><td>${term} Term</td></tr>
+      </table><br>`:''}
+      <div class="result-rect">
+        <table class="marks-table">
+          <colgroup><col class="col-subject"><col class="col-obtained"><col class="col-outof"><col class="col-status"></colgroup>
+          <thead><tr><th>Subject</th><th>Obtained</th><th>Out of</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td title="Maths">Maths</td><td style="text-align:center">${m1}</td><td style="text-align:center">50</td><td style="text-align:center">${s1}</td></tr>
+            <tr><td title="English">English</td><td style="text-align:center">${m2}</td><td style="text-align:center">50</td><td style="text-align:center">${s2}</td></tr>
+            <tr><td title="${subjLabel3}">${subjLabel3}</td><td style="text-align:center">${m3}</td><td style="text-align:center">50</td><td style="text-align:center">${s3}</td></tr>
+            <tr><td title="${subjLabel4}">${subjLabel4}</td><td style="text-align:center">${m4}</td><td style="text-align:center">50</td><td style="text-align:center">${s4}</td></tr>
+            <tr class="total-row"><th style="text-align:left;padding-left:10px">Total</th><th style="text-align:center">${total}</th><th style="text-align:center">200</th><th style="text-align:center">${overall}</th></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-note">Percentage: ${percentage.toFixed(2)}%  |  Release Time: ${publishAt||'सेट नहीं किया गया'}</p>
+    `;
+    resultPreviewBox.classList.remove('hidden');
+    resultPreviewBox.innerHTML=preview;
+  });
+
+  /* result search (student) + popup */
+  const resultSearchForm=document.getElementById('resultSearchForm');
+  const resultSearchMessage=document.getElementById('resultSearchMessage');
+  const resultDisplay=document.getElementById('resultDisplay');
+
+  resultSearchForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    const admitId=(document.getElementById('resultAdmitId').value||'').trim();
+    const roll=String(document.getElementById('resultRoll').value||'').trim();
+    const year=String(document.getElementById('resultYear').value||'').trim();
+    const term=document.getElementById('resultTerm').value;
+
+    const results=loadResults();
+    const res=results.find(r=>(r.admitId||'').toLowerCase()===admitId.toLowerCase() && String(r.roll)===roll && String(r.year)===year && r.term===term);
+    if(!res){
+      resultSearchMessage.textContent='Result नहीं मिला. Detail check करें.';
+      resultSearchMessage.className='message error';
+      resultDisplay.classList.add('hidden');
+      return;
+    }
+
+    if(res.publishAt){
+      const now=new Date();
+      const pub=new Date(res.publishAt);
+      if(now<pub){
+        resultSearchMessage.textContent='Result अभी release time से पहले है. कृपया बाद में check करें.';
+        resultSearchMessage.className='message error';
+        resultDisplay.classList.add('hidden');
+        return;
+      }
+    }
+
+    const students=loadStudents();
+    const stu=students.find(s=>String(s.rollNo)===roll && String(s.year)===year && s.term===term);
+
+    const subjLabel3=stu && stu.subj3 ? stu.subj3 : 'Hindi / Science';
+    const subjLabel4=stu && stu.subj4 ? stu.subj4 : 'Art / GK';
+
+    const name=res.name || (stu?stu.name:'');
+    const className=res.className || (stu?stu.className:'');
+    const father=res.father || (stu?stu.father:'');
+    const gender=res.gender || (stu?(stu.gender||''):'');
+    const perc=(typeof res.percentage==='number')?res.percentage:((res.total||0)/200)*100;
+
+    const html=`
+      <h4 style="margin-top:0;">Result Detail</h4>
+      <table class="personal-table">
+        <tr><th>Name</th><td>${name}</td><th>Father's Name</th><td>${father}</td></tr>
+        <tr><th>Class</th><td>${className}</td><th>Gender</th><td>${gender}</td></tr>
+        <tr><th>Roll No.</th><td>${res.roll}</td><th>Admit Card ID</th><td>${res.admitId}</td></tr>
+        <tr><th>Year</th><td>${res.year}</td><th>Term</th><td>${res.term} Term</td></tr>
+      </table>
+      <br>
+      <div class="result-rect">
+        <table class="marks-table">
+          <colgroup><col class="col-subject"><col class="col-obtained"><col class="col-outof"><col class="col-status"></colgroup>
+          <thead><tr><th>Subject</th><th>Obtained</th><th>Out of</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td title="Maths">Maths</td><td style="text-align:center">${res.maths}</td><td style="text-align:center">50</td><td style="text-align:center">${res.s1}</td></tr>
+            <tr><td title="English">English</td><td style="text-align:center">${res.english}</td><td style="text-align:center">50</td><td style="text-align:center">${res.s2}</td></tr>
+            <tr><td title="${subjLabel3}">${subjLabel3}</td><td style="text-align:center">${res.sub3}</td><td style="text-align:center">50</td><td style="text-align:center">${res.s3}</td></tr>
+            <tr><td title="${subjLabel4}">${subjLabel4}</td><td style="text-align:center">${res.sub4}</td><td style="text-align:center">50</td><td style="text-align:center">${res.s4}</td></tr>
+            <tr class="total-row"><th style="text-align:left;padding-left:10px">Total</th><th style="text-align:center">${res.total}</th><th style="text-align:center">200</th><th style="text-align:center">${res.overall}</th></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-note">Percentage: ${perc.toFixed(2)}%  |  Overall: ${res.overall}</p>
+    `;
+
+    resultSearchMessage.textContent='आपका Result तैयार है.';
+    resultSearchMessage.className='message success';
+    resultDisplay.classList.remove('hidden');
+    resultDisplay.innerHTML=html;
+    openResultPopup(html);
+    showToast('Result popup में खुल गया है.');
+  });
+
+  /* notice form */
+  document.getElementById('noticeForm').addEventListener('submit',async function(e){
+    e.preventDefault();
+    if(!teacherLoggedIn){
+      document.getElementById('noticeSaveMsg').textContent='पहले login करें.';
+      document.getElementById('noticeSaveMsg').className='message error';
+      return;
+    }
+    const title=(document.getElementById('noticeTitle').value||'').trim();
+    const msg=(document.getElementById('noticeMessage').value||'').trim();
+    const file=document.getElementById('noticePdf').files[0];
+    const showPopup=document.getElementById('noticeShowPopup').checked;
+    let fileData=null,fileType=null;
+    if(file){
+      try{
+        fileData=await readFileAsDataURL(file);
+        fileType=file.type==='application/pdf'?'pdf':'image';
+      }catch(err){console.error(err);}
+    }
+    const notice={title,message:msg,fileData,fileType,showOnLoad:showPopup};
+    saveNotice(notice);
+    document.getElementById('noticeSaveMsg').textContent='Notice save हो गया.';
+    document.getElementById('noticeSaveMsg').className='message success';
+  });
+
+  /* init */
+  document.addEventListener('DOMContentLoaded',function(){
+    showSection('teacherSection');
+    refreshRunningNotice();
+    const notice=loadNotice();
+    if(notice && notice.showOnLoad){
+      setTimeout(()=>{showNoticePopup();},600);
+    }
+    document.getElementById('aboutResultLink').textContent='Result release information will appear here.';
+    document.getElementById('aboutAdmitLink').textContent='Admit release information will appear here.';
+  });
+</script>
+
+</body>
+</html>
+
